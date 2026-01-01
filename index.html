@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- HEAD -->
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Domain WebGL Template</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+    }
+
+    html {
+      display: table;
+      margin: auto;
+    }
+
+    body {
+      margin: 0 auto;
+      display: table-cell;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<!-- BODY -->
+
+<body onload="main()">
+  <p id="fps"></p>
+  <!--
+    <button onclick="copyObjTextToClipboard()">copy obj</button>
+    <button onclick="copyScaleTextToClipboard()">copy scale</button>
+    -->
+  <p id="variableValues"></p>
+  <!-- CANVAS -->
+  <canvas id="PERSPECTIVE" width="800" height="600">
+    This browser does not support HTML5 canvas element
+  </canvas>
+
+  <!-- HELPERS -->
+  <script src="helpers/webgl-utils.js"></script>
+  <script src="helpers/constants.js"></script>
+  <script src="helpers/common.js"></script>
+  <script src="helpers/glShaders.js"></script>
+  <script src="helpers/gl-matrix-min.js"></script>
+  <script src="helpers/mesh.js"></script>
+  <script src="helpers/camera.js"></script>
+  <script src="helpers/minimal-gltf-loader.js"></script>
+  <script src="helpers/Shader.js"></script>
+  <script src="Bezier.js"></script>
+
+  <!-- COMMON SHADERS -->
+  <script src="src/shaders/Common/ColorShader/ColorShader.js"></script>
+  <script src="src/shaders/Common/TextureShader/TextureShader.js"></script>
+  <script src="src/shaders/Common/PerFragmentLightShader/PerFragmentLightShader.js"></script>
+
+  <!-- SHAPES -->
+  <script src="src/shapes/sphere.js"></script>
+  <script src="src/shapes/Torus.js"></script>
+  <script src="src/shapes/Cylinder.js"></script>
+  <script src="src/shapes/Disk.js"></script>
+  <script src="src/shapes/Cone.js"></script>
+  <script src="src/shapes/Hemisphere.js"></script>
+  <script src="src/shapes/Cube.js"></script>
+  <script src="src/shapes/Pyramid.js"></script>
+  <script src="src/shapes/Capsule.js"></script>
+  <script src="src/shapes/Square.js"></script>
+  <script src="src/shapes/WeddingCard.js"></script>
+
+  <!-- EFFECTS -->
+  <script src="src/effects/Rain/Rain.js"></script>
+  <script src="Buoyancy.js"></script>
+  <script src="src/effects/ModelLoader/static/MeshLoading.js"></script>
+  <script src="src/effects/ModelLoader/dynamic/VNDGLTFLoader.js"></script>
+  <script src="src/effects/cloud/cloud.js"></script>
+  <script src="src/effects/ParticleEngine/ParticleEngine.js"></script>
+  <script src="src/effects/Lightning/Lightning.js"></script>
+
+  <!-- SCENES -->
+  <script src="src/scenes/LightShapes.js"></script>
+  <script src="tornado.js"></script>
+  <script src="betterOcean.js"></script>
+  <script src="dynamicSky.js"></script>
+  <script src="sky.js"></script>
+  <script src="ocean.js"></script>
+  <script src="music.js"></script>
+
+  <script src="dat.gui.min.js"></script>
+  <script src="index.js"></script>
+  <script src="SceneManager.js"></script>
+
+  <script src="bookscene.js"></script>
+  <script src="ghazalscene.js"></script>
+  <script src="churchInnerScene.js"></script>
+  <script src="churchOuterScene.js"></script>
+  <script src="depth_of_field.js"></script>
+  <script src="dofTestScene.js"></script>
+
+  <script>
+    function copyObjTextToClipboard() {
+      let text = `[${objX}, ${objY}, ${objZ}]`;
+      if (!navigator.clipboard) {
+        fallbackCopyTextToClipboard(text);
+        return;
+      }
+      navigator.clipboard.writeText(text).then(
+        function () {
+          console.log("Async: Copying to clipboard was successful!");
+        },
+        function (err) {
+          console.error("Async: Could not copy text: ", err);
+        }
+      );
+    }
+    function copyScaleTextToClipboard() {
+      let text = `[${scaleX}, ${scaleY}, ${scaleZ}]`;
+      if (!navigator.clipboard) {
+        fallbackCopyTextToClipboard(text);
+        return;
+      }
+      navigator.clipboard.writeText(text).then(
+        function () {
+          console.log("Async: Copying to clipboard was successful!");
+        },
+        function (err) {
+          console.error("Async: Could not copy text: ", err);
+        }
+      );
+    }
+  </script>
+</body>
+
+</html>
